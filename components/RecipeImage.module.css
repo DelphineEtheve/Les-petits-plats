@@ -1,0 +1,24 @@
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photoPlaceholder {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  color: var(--placeholder-color, #74816b);
+  background: var(
+    --placeholder-background,
+    linear-gradient(140deg, #e4e9dc, #cbd5cc)
+  );
+  font-family: Anton, Impact, sans-serif;
+  letter-spacing: 1px;
+  font-size: 14px;
+}

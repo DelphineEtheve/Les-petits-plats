@@ -1,0 +1,43 @@
+.notFound {
+  position: relative;
+  flex: 1;
+  min-height: 500px;
+  padding: 40px 5%;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.notFound > div {
+  margin: auto;
+  text-align: center;
+  padding: 85px 0;
+}
+
+.notFound h1 {
+  color: var(--yellow);
+  font-size: 64px;
+  margin-bottom: 18px;
+}
+
+.notFound h2 {
+  font-size: 27px;
+}
+
+.notFound div a {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 13px;
+  border-bottom: 1px solid #fff9;
+  padding-bottom: 6px;
+}
+
+@media (max-width: 540px) {
+  .notFound h2 {
+    font-size: 23px;
+  }
+
+  .notFound h1 {
+    font-size: 54px;
+  }
+}

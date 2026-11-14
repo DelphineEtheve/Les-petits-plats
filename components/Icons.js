@@ -14,7 +14,6 @@ export function SearchIcon() {
         stroke="currentColor"
         strokeWidth="1.5"
       />
-
       <path
         d="m16 16 5 5"
         stroke="currentColor"
@@ -24,7 +23,6 @@ export function SearchIcon() {
     </svg>
   );
 }
-
 export function CloseIcon() {
   return (
     <svg
@@ -43,7 +41,6 @@ export function CloseIcon() {
     </svg>
   );
 }
-
 export function ChevronIcon() {
   return (
     <svg
@@ -53,11 +50,7 @@ export function ChevronIcon() {
       fill="none"
       aria-hidden="true"
     >
-      <path
-        d="m5 7 5 5 5-5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
+      <path d="m5 7 5 5 5-5" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );
 }

@@ -1,0 +1,21 @@
+.brand {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  color: white;
+  font-size: 25px;
+  line-height: 1.1;
+  gap: 5px;
+  letter-spacing: 0.2px;
+}
+
+.brandMark {
+  font-size: 27px;
+}
+
+@media (max-width: 540px) {
+  .brand {
+    font-size: 21px;
+  }
+}

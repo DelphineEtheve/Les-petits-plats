@@ -22,6 +22,10 @@ Le build génère une version statique dans `out/` ; elle peut être déployée 
 
 Les images n'étaient pas présentes dans l'archive reçue. Copier les photos dans `public/images/`, en conservant les noms exacts de `data/recipes.json` (`Recette01.jpg` à `Recette50.jpg`). Nommer la bannière `hero.jpg`. Adapter ces chemins dans les composants ou le CSS si les fichiers originaux utilisent une autre organisation. Une illustration neutre remplace temporairement chaque photo absente. Relancer la compilation après ajout pour un déploiement statique.
 
+## Organisation des styles
+
+Les styles spécifiques sont maintenant isolés dans des CSS Modules. Consulter `CSS-MODULES.md` pour la répartition, les exemples et les instructions de migration. Le fond photographique se configure désormais dans `components/Banner.module.css`.
+
 ## Fonctionnement
 
 - Recherche immédiate à partir de trois caractères, dans le titre, les ingrédients et la description.

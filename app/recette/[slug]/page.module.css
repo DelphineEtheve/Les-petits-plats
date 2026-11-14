@@ -1,0 +1,132 @@
+.detailContent section h2 {
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.compactHeader {
+  padding: 32px 5%;
+  --banner-position: center 48%;
+}
+
+.recipeDetail {
+  background: white;
+  padding: 32px max(6%, calc((100vw - 1250px) / 2)) 90px;
+  flex: 1;
+}
+
+.backLink {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 28px;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 65px;
+}
+
+.detailPhoto {
+  height: 600px;
+  border-radius: 15px;
+  overflow: hidden;
+  position: sticky;
+  top: 30px;
+}
+
+.detailContent h1 {
+  font-size: 30px;
+  line-height: 1.4;
+  margin-bottom: 30px;
+}
+
+.detailContent section {
+  margin-bottom: 30px;
+}
+
+.detailContent section h2 {
+  margin-bottom: 12px;
+}
+
+.detailContent section h2 span {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.detailContent {
+  --ingredient-columns: 3;
+}
+
+.detailContent p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.instructions {
+  white-space: pre-line;
+}
+
+@media (max-width: 1100px) {
+  .detailGrid {
+    gap: 35px;
+  }
+
+  .detailContent {
+    --ingredient-columns: 2;
+  }
+
+  .detailPhoto {
+    height: 500px;
+  }
+}
+
+@media (max-width: 800px) {
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .detailPhoto {
+    position: static;
+    height: 440px;
+  }
+
+  .detailContent {
+    max-width: 650px;
+  }
+
+  .detailContent {
+    --ingredient-columns: 3;
+  }
+}
+
+@media (max-width: 540px) {
+  .recipeDetail {
+    padding: 22px 6% 45px;
+  }
+
+  .compactHeader {
+    padding: 25px 6%;
+  }
+
+  .detailPhoto {
+    height: 380px;
+  }
+
+  .detailContent h1 {
+    font-size: 27px;
+  }
+
+  .detailContent {
+    --ingredient-columns: 2;
+  }
+}

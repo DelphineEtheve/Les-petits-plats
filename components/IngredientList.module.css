@@ -1,0 +1,26 @@
+.ingredients {
+  display: grid;
+  grid-template-columns: repeat(var(--ingredient-columns, 2), minmax(0, 1fr));
+  gap: 19px 16px;
+  margin: 0;
+}
+
+.ingredients dt {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ingredients dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 540px) {
+  .ingredients {
+    gap: 18px 24px;
+  }
+}
