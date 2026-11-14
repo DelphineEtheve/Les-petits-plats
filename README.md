@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Les Petits Plats
 
-## Getting Started
+Application Next.js 16 et React 19, réalisée à partir de la base fournie et de ses 50 recettes.
 
-First, run the development server:
+## Lancer le projet
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```sh
+node --test tests/search.test.mjs
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Le build génère une version statique dans `out/` ; elle peut être déployée sur un hébergement qui sert `404.html` pour les chemins inconnus. `npm start` ne sert pas un export statique : utiliser le serveur de développement ou un hébergement statique.
 
-## Learn More
+## Images originales à ajouter
 
-To learn more about Next.js, take a look at the following resources:
+Les images n'étaient pas présentes dans l'archive reçue. Copier les photos dans `public/images/`, en conservant les noms exacts de `data/recipes.json` (`Recette01.jpg` à `Recette50.jpg`). Nommer la bannière `hero.jpg`. Adapter ces chemins dans les composants ou le CSS si les fichiers originaux utilisent une autre organisation. Une illustration neutre remplace temporairement chaque photo absente. Relancer la compilation après ajout pour un déploiement statique.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Fonctionnement
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Recherche immédiate à partir de trois caractères, dans le titre, les ingrédients et la description.
+- Majuscules, accents et apostrophes typographiques normalisés.
+- Index préparé une fois ; moteur en JavaScript natif, sans bibliothèque de recherche.
+- Tags ingrédients, appareils et ustensiles cumulés par intersection.
+- Options dédupliquées et recalculées à partir des seules recettes affichées ; les tags actifs sont retirés des choix.
+- Recherche indépendante dans chaque liste et suppression de chaque tag.
+- Compteur, état sans résultat, réinitialisation et navigation clavier standard (Tab, Entrée, Échap).
+- Fiches `/recette/[slug]`, métadonnées et page 404.
+- Les instructions de préparation reprennent le JSON fourni ; aucune étape ou quantité n'a été inventée.
+- Affichage responsive, polices locales, liens et champs étiquetés.
 
-## Deploy on Vercel
+## Vérification
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Huit tests automatisés du moteur passent, et la compilation de production génère l'accueil, les 50 fiches et la page 404. Le contrôle visuel dans un navigateur et la validation W3C restent à effectuer : l'outil de navigateur prévu par l'environnement n'était pas disponible. Une première version privée est publiée sur Sites. Les photos originales restent à ajouter pour finaliser le rendu.
